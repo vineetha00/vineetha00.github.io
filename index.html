@@ -475,6 +475,7 @@
         <span class="skill-tag">Bare-metal ARM / STM32</span>
         <span class="skill-tag">Kernel Optimization</span>
         <span class="skill-tag">CUDA C/C++</span>
+        <span class="skill-tag">GPU Cloud (Modal, RunPod)</span>
         <span class="skill-tag">vLLM / SGLang</span>
         <span class="skill-tag">ExecuTorch</span>
       </div>
@@ -534,7 +535,7 @@
           In a follow-on interpolation study, I built a Python framework comparing 8 methods (nearest, bilinear, 
           bicubic, IDW, thin-plate spline RBF and log-distance residual variants) for upsampling 5 m path-loss maps 
           to 1 m, over 293 Sionna ray-tracing simulations of the USC campus with building-level train/val/test splits. 
-          I ran new 5 m Sionna simulations (250B rays per transmitter) on multi-GPU A40 instances. I traced a 
+          I ran new 5 m Sionna simulations (250B rays per transmitter) on multi-GPU A40 cloud instances (RunPod, Modal). I traced a 
           systematic -1.9 dB bias to linear-power cell averaging (Jensen's inequality); a correction validated by 
           leave-one-out cross-validation cut bilinear error from 5.48 to 5.14 dB RMSE. An error-floor analysis showed 
           5 m and 1 m simulations agree within 0.1 dB, so the remaining error is sub-cell detail lost in averaging, 
@@ -571,7 +572,7 @@
       </div>
       <h3 class="project-name">Open-Source PRs — ExecuTorch and SGLang</h3>
       <p class="project-desc">
-        Seven pull requests to PyTorch's ExecuTorch on-device runtime and to SGLang. Four fix correctness bugs I found in ExecuTorch's Apple MLX GPU backend by auditing its operator lowering against PyTorch's own semantics: cumsum, argmax/argmin, repeat_interleave and sum/mean. A fifth adds a missing scatter kernel to the CUDA backend in C++, built from source and tested on an NVIDIA A10. A sixth adds MLX op handlers (elu, max/min with dim) that sped up the TD-MPC robot policy 1.5x. In SGLang, I fixed a crash in the serving benchmark when every request fails. Each PR comes with regression tests; the first three ExecuTorch fixes are approved and the rest are in review.
+        Seven pull requests to PyTorch's ExecuTorch on-device runtime and to SGLang. Four fix correctness bugs I found in ExecuTorch's Apple MLX GPU backend by auditing its operator lowering against PyTorch's own semantics: cumsum, argmax/argmin, repeat_interleave and sum/mean. A fifth adds a missing scatter kernel to the CUDA backend in C++, built from source and tested on an NVIDIA A10 GPU on Modal. A sixth adds MLX op handlers (elu, max/min with dim) that sped up the TD-MPC robot policy 1.5x. In SGLang, I fixed a crash in the serving benchmark when every request fails. Each PR comes with regression tests; the first three ExecuTorch fixes are approved and the rest are in review.
       </p>
       <div class="project-tags">
         <span class="project-tag">ExecuTorch</span>
@@ -593,11 +594,12 @@
       </div>
       <h3 class="project-name">GPU Inference Lab — vLLM Serving Under Load</h3>
       <p class="project-desc">
-        Benchmarked vLLM serving Qwen2.5-1.5B on an NVIDIA A10 with my own async streaming load generator, from 1 to 128 concurrent users, measuring time to first token, time per output token and throughput. Continuous batching raised output throughput 27x (113 to 3,016 tokens/s) for a 4.7x rise in per-token latency, and the server saturated past 64 users. The point is the tradeoff curve, not a single headline number.
+        Benchmarked vLLM serving Qwen2.5-1.5B on an NVIDIA A10 GPU on Modal with my own async streaming load generator, from 1 to 128 concurrent users, measuring time to first token, time per output token and throughput. Continuous batching raised output throughput 27x (113 to 3,016 tokens/s) for a 4.7x rise in per-token latency, and the server saturated past 64 users. The point is the tradeoff curve, not a single headline number.
       </p>
       <div class="project-tags">
         <span class="project-tag">vLLM</span>
         <span class="project-tag">NVIDIA A10</span>
+        <span class="project-tag">Modal</span>
         <span class="project-tag">TTFT / TPOT</span>
         <span class="project-tag">asyncio</span>
         <span class="project-tag">Python</span>
@@ -612,13 +614,14 @@
       </div>
       <h3 class="project-name">CUDA Kernels — Tiling, Coalescing, Bank Conflicts</h3>
       <p class="project-desc">
-        Hand-written CUDA kernels from USC EE 508 (Hardware Foundations for ML), timed on an NVIDIA A10 with every result validated against a CPU reference. A tiled shared-memory matmul (1024x1024, 32x32 tiles) ran 2x faster than my naive kernel (47.3 to 24.1 ms) and 131x faster than a single-threaded CPU loop. Coalesced memory access ran 2.5x faster than uncoalesced on a 4096x4096 matrix, and padding the shared-memory tile to remove bank conflicts gave 1.2x on a transpose. Course repo is private, so there is no public link.
+        Hand-written CUDA kernels from USC EE 508 (Hardware Foundations for ML), timed on an NVIDIA A10 GPU on Modal, with every result validated against a CPU reference. A tiled shared-memory matmul (1024x1024, 32x32 tiles) ran 2x faster than my naive kernel (47.3 to 24.1 ms) and 131x faster than a single-threaded CPU loop. Coalesced memory access ran 2.5x faster than uncoalesced on a 4096x4096 matrix, and padding the shared-memory tile to remove bank conflicts gave 1.2x on a transpose. Course repo is private, so there is no public link.
       </p>
       <div class="project-tags">
         <span class="project-tag">CUDA C/C++</span>
         <span class="project-tag">Shared memory</span>
         <span class="project-tag">Memory coalescing</span>
         <span class="project-tag">NVIDIA A10</span>
+        <span class="project-tag">Modal</span>
       </div>
     </div>
 
