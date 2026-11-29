@@ -535,7 +535,7 @@
           In a follow-on interpolation study, I built a Python framework comparing 8 methods (nearest, bilinear, 
           bicubic, IDW, thin-plate spline RBF and log-distance residual variants) for upsampling 5 m path-loss maps 
           to 1 m, over 293 Sionna ray-tracing simulations of the USC campus with building-level train/val/test splits. 
-          I ran new 5 m Sionna simulations (250B rays per transmitter) on multi-GPU A40 cloud instances (RunPod, Modal). I traced a 
+          I ran new 5 m Sionna simulations (250B rays per transmitter) on multi-GPU A40 cloud instances on RunPod. I traced a 
           systematic -1.9 dB bias to linear-power cell averaging (Jensen's inequality); a correction validated by 
           leave-one-out cross-validation cut bilinear error from 5.48 to 5.14 dB RMSE. An error-floor analysis showed 
           5 m and 1 m simulations agree within 0.1 dB, so the remaining error is sub-cell detail lost in averaging, 
