@@ -441,7 +441,8 @@
       <p>
         Currently a Data Scientist (co-op) on the R&amp;D data science team at <strong>Alcon</strong>, where I lead a GenAI tool 
         on Amazon Bedrock that compares a new project's FMEA with its predecessor's, in an FDA-regulated 
-        medical-device environment. This summer I was a data science intern on supply chain analytics there: 
+        medical-device environment. It is grounded in source evidence, fails closed when evidence is missing, 
+        is checked by a 15-scenario evaluation suite, and ships through Azure DevOps CI/CD to AWS ECS. This summer I was a data science intern on supply chain analytics there: 
         I built a GenAI data assistant that answers leadership's ad hoc data questions in seconds instead of 
         up to a day, and forecasting and inventory optimization work that surfaced $3.7M in potential savings.
       </p>
@@ -467,6 +468,9 @@
         <span class="skill-tag">XGBoost / Prophet</span>
         <span class="skill-tag">Tableau / Power BI</span>
         <span class="skill-tag">MCP / Amazon Bedrock</span>
+        <span class="skill-tag">RAG Evaluation &amp; Guardrails</span>
+        <span class="skill-tag">AWS ECS / ECR / CloudWatch</span>
+        <span class="skill-tag">Azure DevOps CI/CD</span>
         <span class="skill-tag">ONNX Runtime</span>
         <span class="skill-tag">Bare-metal ARM / STM32</span>
         <span class="skill-tag">Kernel Optimization</span>
@@ -873,8 +877,11 @@
         <h3 class="exp-title">Data Scientist, R&amp;D Data Science (Co-op)</h3>
         <p class="exp-company">Alcon · Johns Creek, GA (Remote)</p>
         <ul class="exp-bullets">
-          <li>Lead a GenAI tool for medical-device R&amp;D on FDA-regulated data, scoped with SMEs, that compares a new project's FMEA with its predecessor's so engineers triage only what changed.</li>
-          <li>Build the APIS/IQ-FMEA XML to JSON parser preserving structure-tree, failure-net and risk relationships; evaluate Amazon Bedrock Knowledge Bases on grounded answers and source traceability.</li>
+          <li>Lead a GenAI tool for medical-device R&amp;D on FDA-regulated data (Amazon Bedrock Knowledge Bases, RAG, FastAPI) that compares a new project's DS-FMEA with its predecessor's so engineers review only what changed, with every finding grounded in DS-FMEA, Windchill and ELN evidence.</li>
+          <li>Built the APIS/IQ-FMEA XML to JSON parser, preserving structure-tree, failure-net and risk relationships.</li>
+          <li>Designed fail-closed grounding guardrails: evidence is isolated per project, graded exact, partial or unrelated, and the tool gives no citation, rating or conclusion when support is missing. Added human-in-the-loop review with a pass/revise/block verifier and SME questions.</li>
+          <li>Built a 15-scenario evaluation suite that separates retrieval, grounding, generation and data-quality failures; before/after regression runs gate every backend change.</li>
+          <li>Ship through GitHub PRs and Azure DevOps CI/CD to Docker containers on Amazon ECR/ECS, with pytest API and regression tests. Fixed a failed deploy by tracing an ECS circuit-breaker rollback through CloudWatch to a Python packaging error, then corrected the imports and redeployed.</li>
         </ul>
       </div>
 
