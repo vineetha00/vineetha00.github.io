@@ -594,11 +594,12 @@
       </div>
       <h3 class="project-name">GPU Inference Lab — vLLM Serving Under Load</h3>
       <p class="project-desc">
-        Benchmarked vLLM serving Qwen2.5-1.5B on an NVIDIA A10 GPU on Modal with my own async streaming load generator, from 1 to 128 concurrent users, measuring time to first token, time per output token and throughput. Continuous batching raised output throughput 27x (113 to 3,016 tokens/s) for a 4.7x rise in per-token latency, and the server saturated past 64 users. The point is the tradeoff curve, not a single headline number.
+        Benchmarked vLLM serving Qwen2.5-1.5B on an NVIDIA A10 GPU on Modal with my own async streaming load generator, from 1 to 128 concurrent users, measuring time to first token, time per output token and throughput. Continuous batching raised output throughput 27x (113 to 3,016 tokens/s) for a 4.7x rise in per-token latency, and the server saturated past 64 users. I then served Qwen2.5-7B with tensor parallelism across 2 A10 GPUs: compared with 1 GPU, per-token latency at low load fell 1.9x (33 to 17 ms) and peak throughput at 128 concurrent users rose 1.5x (886 to 1,351 tokens/s). The point is the tradeoff curve, not a single headline number.
       </p>
       <div class="project-tags">
         <span class="project-tag">vLLM</span>
         <span class="project-tag">NVIDIA A10</span>
+        <span class="project-tag">Tensor Parallelism</span>
         <span class="project-tag">Modal</span>
         <span class="project-tag">TTFT / TPOT</span>
         <span class="project-tag">asyncio</span>
