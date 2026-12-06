@@ -500,6 +500,10 @@
           wearable patch device during low-field MRI — a hard problem because MRI introduces 
           severe electromagnetic noise that corrupts cardiac signals. Cross-functional 
           collaboration with electrical and RF engineers at CHLA. Manuscript in preparation.
+          On the hardware side, I worked from the board schematics and datasheets to follow the signal path
+          (electrodes to a TI ADS1293 ECG front end, over SPI to a Nordic nRF52, then Bluetooth LE out), debugged
+          boards that would not boot by checking power, wiring and the programmer, and reflashed the firmware
+          with nRF Connect and J-Link.
         </p>
         <div class="research-metrics">
           <span class="metric">r = 0.94 at rest</span>
