@@ -474,6 +474,7 @@
         <span class="skill-tag">ONNX Runtime</span>
         <span class="skill-tag">Bare-metal ARM / STM32</span>
         <span class="skill-tag">Oscilloscopes / Logic Analyzers / Multimeters</span>
+        <span class="skill-tag">Soldering</span>
         <span class="skill-tag">Keil uVision / Proteus</span>
         <span class="skill-tag">Kernel Optimization</span>
         <span class="skill-tag">CUDA C/C++</span>
@@ -505,6 +506,9 @@
           (electrodes to a TI ADS1293 ECG front end, over SPI to a Nordic nRF52, then Bluetooth LE out), debugged
           boards that would not boot (first checking the lithium battery and the 3.3 V rail with a multimeter, then wiring and the programmer), and reflashed the firmware
           mostly with nRF Connect and sometimes a J-Link.
+          I also traced noisy readings to floating front-end input pins picking up noise through skin contact, soldered
+          bridges to tie them together, checked each joint with a multimeter continuity test, and confirmed the noise was
+          gone by comparing readings before and after.
         </p>
         <div class="research-metrics">
           <span class="metric">r = 0.94 at rest</span>
