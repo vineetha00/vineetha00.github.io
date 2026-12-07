@@ -506,6 +506,8 @@
           (electrodes to a TI ADS1293 ECG front end, over SPI to a Nordic nRF52, then Bluetooth LE out), debugged
           boards that would not boot (first checking the lithium battery and the 3.3 V rail with a multimeter, then wiring and the programmer), and reflashed the firmware
           mostly with nRF Connect and sometimes a J-Link.
+          I debugged the nRF52 firmware with a J-Link in VS Code and nRF Connect, setting breakpoints to inspect ECG
+          values and reading live output over RTT.
           I also traced noisy readings to floating front-end input pins picking up noise through skin contact, soldered
           bridges to tie them together, checked each joint with a multimeter continuity test, and confirmed the noise was
           gone by comparing readings before and after.
@@ -957,6 +959,7 @@
           <li>Owned three production C components (Functional Safety, Vehicle Data, Display Brightness) on a Snapdragon SoC running QNX for a Cadillac program, shipping across 2 releases under AUTOSAR and ISO 26262.</li>
           <li>Proposed and built a defect-diagnosis service (React, FastAPI, XGBoost tracked in MLflow, PostgreSQL, Kubernetes), run in production for 4 months before handoff; auto-triaged ~80% of incoming Brightness defects and cut analysis time ~50%.</li>
           <li>Built the Vehicle Data unit-test suite from scratch; resolved 100+ Jira defects with root-cause analysis. Reproduced a defect on the bench from CAN signals in Vector CANoe with no ECU access; the fix cut latency 50% (200 ms to under 100 ms).</li>
+          <li>Traced defects by setting breakpoints in my components, running to them, and checking values at each one.</li>
           <li>Root-caused and fixed a rare intermittent race in a production QNX Brightness component, where two processes overwrote a shared display value and dimmed the screen: reproduced it on the test bench from the reported build, added a guarded write, and verified the fix with unit, developer and repeated bench tests across multiple builds before release to the production line.</li>
         </ul>
       </div>
