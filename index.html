@@ -508,6 +508,9 @@
           mostly with nRF Connect and sometimes a J-Link.
           I debugged the nRF52 firmware with a J-Link in VS Code and nRF Connect, setting breakpoints to inspect ECG
           values and reading live output over RTT.
+          We started collecting over USB and moved to Bluetooth Low Energy; with three boards streaming at once to one
+          laptop, I noticed the data coming through garbled, and as a team we worked out that one Bluetooth link could not
+          keep up with all three streams, so we moved to one receiver per board.
           I also traced noisy readings to floating front-end input pins picking up noise through skin contact, soldered
           bridges to tie them together, checked each joint with a multimeter continuity test, and confirmed the noise was
           gone by comparing readings before and after.
