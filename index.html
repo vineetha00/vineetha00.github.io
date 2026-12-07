@@ -953,6 +953,7 @@
           <li>Owned three production C components (Functional Safety, Vehicle Data, Display Brightness) on a Snapdragon SoC running QNX for a Cadillac program, shipping across 2 releases under AUTOSAR and ISO 26262.</li>
           <li>Proposed and built a defect-diagnosis service (React, FastAPI, XGBoost tracked in MLflow, PostgreSQL, Kubernetes), run in production for 4 months before handoff; auto-triaged ~80% of incoming Brightness defects and cut analysis time ~50%.</li>
           <li>Built the Vehicle Data unit-test suite from scratch; resolved 100+ Jira defects with root-cause analysis. Reproduced a defect on the bench from CAN signals in Vector CANoe with no ECU access; the fix cut latency 50% (200 ms to under 100 ms).</li>
+          <li>Root-caused and fixed a rare intermittent race in a production QNX Brightness component, where two processes overwrote a shared display value and dimmed the screen: reproduced it on the test bench from the reported build, added a guarded write, and verified the fix with unit, developer and repeated bench tests across multiple builds before release to the production line.</li>
         </ul>
       </div>
 
