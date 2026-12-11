@@ -587,7 +587,7 @@
       </div>
       <h3 class="project-name">Open-Source PRs — ExecuTorch and SGLang</h3>
       <p class="project-desc">
-        Seven pull requests to PyTorch's ExecuTorch on-device runtime and to SGLang. Four fix correctness bugs I found in ExecuTorch's Apple MLX GPU backend by auditing its operator lowering against PyTorch's own semantics: cumsum, argmax/argmin, repeat_interleave and sum/mean. A fifth adds a missing scatter kernel to the CUDA backend in C++, built from source and tested on an NVIDIA A10 GPU on Modal. A sixth adds MLX op handlers (elu, max/min with dim) that sped up the TD-MPC robot policy 1.5x. In SGLang, I fixed a crash in the serving benchmark when every request fails. Each PR comes with regression tests; the first three ExecuTorch fixes are approved and the rest are in review.
+        Seven pull requests to PyTorch's ExecuTorch on-device runtime and to SGLang. Four fix correctness bugs I found in ExecuTorch's Apple MLX GPU backend by auditing its operator lowering against PyTorch's own semantics: cumsum, argmax/argmin, repeat_interleave and sum/mean. A fifth adds a missing scatter kernel to the CUDA backend in C++, built from source and tested on an NVIDIA A10 GPU on Modal. A sixth adds MLX op handlers (elu, max/min with dim) that sped up the TD-MPC robot policy 1.5x. In SGLang, I fixed a crash in the serving benchmark when every request fails. Each PR comes with regression tests. The repeat_interleave fix is merged into ExecuTorch; three more ExecuTorch fixes are approved and the rest are in review.
       </p>
       <div class="project-tags">
         <span class="project-tag">ExecuTorch</span>
@@ -638,6 +638,25 @@
         <span class="project-tag">Memory coalescing</span>
         <span class="project-tag">NVIDIA A10</span>
         <span class="project-tag">Modal</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <span class="project-icon">&#128295;</span>
+        <div class="project-links"></div>
+      </div>
+      <h3 class="project-name">CodeFix — An Approval-Gated Coding Agent</h3>
+      <span class="project-award">USC EE 599</span>
+      <p class="project-desc">
+        A coding agent that fixes Python bugs through six typed MCP tools, built on Claude. Its edits apply only after a human approves them on a browser review page that shows the diff, the agent's reason, and the tests rerun with the edit. It runs in a Docker sandbox, resumes safely after a crash, and has 212 offline tests. Evaluated on 40 cases x 3 runs (hidden tests, injection traps, real libraries): 117/120 passed with zero unapproved edits, and it beat a one-call baseline 18/21 vs 6/21 on human-in-the-loop cases.
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">Claude</span>
+        <span class="project-tag">MCP</span>
+        <span class="project-tag">Docker</span>
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Human-in-the-loop</span>
       </div>
     </div>
 
